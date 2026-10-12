@@ -22,7 +22,7 @@ Marketing site: **https://cosmas-website.vercel.app**
 ## Architecture
 
 ```
-EC2 t2.micro (18.216.244.44)
+EC2 t2.micro (<ec2-host>)
   nginx (443/80) -> React SPA (Vite dist)
                 -> Laravel 11 PHP-FPM (PHP 8.5)
                    /home/ubuntu/cosmas/
@@ -78,7 +78,7 @@ All tool calls stored in `agent_steps` JSON column — fully auditable. This is 
 
 ### EC2 Access
 ```bash
-ssh -i cosmas-keypair.pem ubuntu@18.216.244.44
+ssh -i cosmas-keypair.pem ubuntu@<ec2-host>
 ```
 
 ### Services

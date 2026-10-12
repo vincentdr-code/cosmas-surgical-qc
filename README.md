@@ -218,7 +218,7 @@ pip install -r requirements.txt
 uvicorn main:app --host 127.0.0.1 --port 8001
 ```
 
-Demo credentials: `admin@cosmas-damian.com` / `Ft^T@tLQiTUAeFVf`
+Demo credentials: whatever `DemoSeeder` creates locally — set your own; never commit real credentials.
 
 ---
 
@@ -226,8 +226,8 @@ Demo credentials: `admin@cosmas-damian.com` / `Ft^T@tLQiTUAeFVf`
 
 ```powershell
 # From PowerShell (Windows)
-$PEM = "C:\Users\danie\OneDrive\Documents\Claude\Projects\Cosmas\cosmas-keypair.pem"
-$EC2 = "ubuntu@18.216.244.44"
+$PEM = "<path-to-your-ssh-key>.pem"
+$EC2 = "ubuntu@<your-ec2-host>"
 
 # Deploy code
 ssh -i $PEM $EC2 'cd /home/ubuntu/cosmas && git pull origin main'
@@ -294,7 +294,7 @@ DAMIAN does not wait for regulation to catch up. It is designed today to support
 
 | URL | Credentials |
 |-----|-------------|
-| https://cosmas-damian.duckdns.org | `admin@cosmas-damian.com` / `Ft^T@tLQiTUAeFVf` |
+| https://cosmas-damian.duckdns.org | Available on request from the maintainer (judges are given a read-only demo account) |
 
 The demo account has 60+ real inspection records from actual test runs. Upload any surgical instrument image to trigger the full two-stage AI pipeline (YOLOv8n classifier → YOLOv8s defect detector → Claude reasoning → FMEA risk score → verdict).
 
