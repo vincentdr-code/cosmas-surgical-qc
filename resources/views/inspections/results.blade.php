@@ -3,7 +3,7 @@
         <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
             <div>
                 <div style="font-size:9px; letter-spacing:0.18em; color:var(--gold); text-transform:uppercase; font-weight:600; margin-bottom:4px;">
-                    [ INSPECTION REPORT ]
+                    INSPECTION REPORT
                 </div>
                 <h2 style="font-size:16px; font-weight:700; color:var(--text); letter-spacing:0.04em;">
                     Inspection #{{ $inspection->id }}
@@ -22,7 +22,7 @@
                     AUDIT LOG
                 </a>
                 <a href="{{ route('inspections.dhr', $inspection->id) }}" target="_blank"
-                   style="padding:8px 18px; border:1px solid rgba(46,204,113,0.4); color:#2ECC71; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none;">
+                   style="padding:8px 18px; border:1px solid rgba(76,195,138,0.4); color:#4CC38A; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none;">
                     ⬇ DHR PDF
                 </a>
             </div>
@@ -45,7 +45,7 @@
         };
         $riskColor = match($riskLevel) {
             'CRITICAL' => 'var(--fail)',
-            'HIGH'     => '#E67E22',
+            'HIGH'     => '#FF7A45',
             'MEDIUM'   => 'var(--flag)',
             'LOW'      => 'var(--pass)',
             default    => 'var(--muted)',
@@ -83,7 +83,7 @@
                 <div style="text-align:right;">
                     <div class="tac-label" style="margin-bottom:6px;">AI CONFIDENCE</div>
                     <div style="font-size:36px; font-weight:700; color:var(--steel); line-height:1;">
-                        {{ $inspection->confidence ?? 0 }}%
+                        {{ ($c = (float) ($inspection->confidence ?? 0)) <= 1 ? round($c * 100, 1) : round($c, 1) }}%
                     </div>
                     @if($crs !== null)
                     <div style="margin-top:10px;">
@@ -101,7 +101,7 @@
             @if(!empty($agentSteps))
             <div style="background:var(--card); border:1px solid var(--gold-dim);">
                 <div style="padding:14px 20px; border-bottom:1px solid var(--gold-dim); display:flex; align-items:center; gap:10px;">
-                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--gold); font-weight:700; text-transform:uppercase;">[ AGENT REASONING CHAIN ]</span>
+                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--gold); font-weight:700; text-transform:uppercase;">AGENT REASONING CHAIN</span>
                     <span style="font-size:10px; color:var(--muted);">{{ count($agentSteps) }} tool calls · Claude claude-sonnet-4-6</span>
                 </div>
 
@@ -209,10 +209,9 @@
             @if($inspection->claude_reasoning)
             <div style="background:var(--card); border:1px solid var(--gold-dim);">
                 <div style="padding:12px 20px; border-bottom:1px solid var(--gold-dim);">
-                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--gold); font-weight:700; text-transform:uppercase;">[ CLAUDE REASONING ]</span>
+                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--gold); font-weight:700; text-transform:uppercase;">CLAUDE REASONING</span>
                 </div>
-                <div style="padding:16px 20px; font-size:12px; color:var(--text); line-height:1.7;">
-                    {{ $inspection->claude_reasoning }}
+                <div class="prose-body" style="padding:16px 20px; font-size:15px; color:var(--text); line-height:1.65; white-space:pre-line;">{{ trim($inspection->claude_reasoning) }}
                 </div>
             </div>
             @endif
@@ -243,7 +242,7 @@
             {{-- INSTRUMENT IMAGE --}}
             <div style="background:var(--card); border:1px solid var(--gold-dim);">
                 <div style="padding:10px 16px; border-bottom:1px solid var(--gold-dim);">
-                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--gold); font-weight:700; text-transform:uppercase;">[ INSPECTED IMAGE ]</span>
+                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--gold); font-weight:700; text-transform:uppercase;">INSPECTED IMAGE</span>
                 </div>
                 <div style="padding:12px;">
                     <img src="{{ Storage::url($inspection->image_path) }}"
@@ -254,9 +253,9 @@
 
             {{-- QC COST MATRIX (FLAGGED items only) --}}
             @if($verdict === 'FLAGGED' && $costMatrix)
-            <div style="background:var(--card); border:1px solid rgba(243,156,18,0.4); border-top:2px solid var(--flag);">
-                <div style="padding:10px 16px; border-bottom:1px solid rgba(243,156,18,0.2);">
-                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--flag); font-weight:700; text-transform:uppercase;">[ QC DECISION MATRIX ]</span>
+            <div style="background:var(--card); border:1px solid rgba(242,193,78,0.4); border-top:2px solid var(--flag);">
+                <div style="padding:10px 16px; border-bottom:1px solid rgba(242,193,78,0.2);">
+                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--flag); font-weight:700; text-transform:uppercase;">QC DECISION MATRIX</span>
                 </div>
                 <div style="padding:14px 16px; display:flex; flex-direction:column; gap:10px;">
 
@@ -290,7 +289,7 @@
                         <span style="font-size:16px; color:var(--steel);">◈</span>
                     </div>
 
-                    <div style="padding:10px 12px; background:rgba(201,150,62,0.08); border:1px solid var(--gold-dim); margin-top:4px;">
+                    <div style="padding:10px 12px; background:rgba(200,214,229,0.08); border:1px solid var(--gold-dim); margin-top:4px;">
                         <div style="font-size:9px; letter-spacing:0.12em; color:var(--gold); text-transform:uppercase; font-weight:700; margin-bottom:4px;">RECOMMENDATION</div>
                         <div style="font-size:11px; color:var(--text);">{{ $costMatrix['recommendation'] ?? '—' }}</div>
                     </div>

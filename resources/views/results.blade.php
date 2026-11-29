@@ -3,7 +3,7 @@
         <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
             <div>
                 <div style="font-size:9px; letter-spacing:0.18em; color:var(--gold); text-transform:uppercase; font-weight:600; margin-bottom:4px;">
-                    [ INSPECTION REPORT ]
+                    INSPECTION REPORT
                 </div>
                 <h2 style="font-size:16px; font-weight:700; color:var(--text); letter-spacing:0.04em;">
                     Inspection #{{ $inspection->id }}
@@ -41,7 +41,7 @@
         };
         $riskColor = match($riskLevel) {
             'CRITICAL' => 'var(--fail)',
-            'HIGH'     => '#E67E22',
+            'HIGH'     => '#FF7A45',
             'MEDIUM'   => 'var(--flag)',
             'LOW'      => 'var(--pass)',
             default    => 'var(--muted)',
@@ -98,7 +98,7 @@
             </div>
 
             {{-- INSPECTOR AUTHORITY NOTICE --}}
-            <div style="background:rgba(201,150,62,0.05); border:1px solid rgba(201,150,62,0.18); border-left:3px solid var(--gold); padding:11px 18px; display:flex; align-items:center; gap:14px;">
+            <div style="background:rgba(200,214,229,0.05); border:1px solid rgba(200,214,229,0.18); border-left:3px solid var(--gold); padding:11px 18px; display:flex; align-items:center; gap:14px;">
                 <span style="font-size:18px; color:var(--gold); flex-shrink:0;">&#9651;</span>
                 <div>
                     <div style="font-size:10px; font-weight:700; letter-spacing:0.14em; color:var(--gold); text-transform:uppercase; margin-bottom:2px;">AI Recommendation &mdash; Your Decision</div>
@@ -110,7 +110,7 @@
             @if(!empty($agentSteps))
             <div style="background:var(--card); border:1px solid var(--gold-dim);">
                 <div style="padding:14px 20px; border-bottom:1px solid var(--gold-dim); display:flex; align-items:center; gap:10px;">
-                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--gold); font-weight:700; text-transform:uppercase;">[ AGENT REASONING CHAIN ]</span>
+                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--gold); font-weight:700; text-transform:uppercase;">AGENT REASONING CHAIN</span>
                     <span style="font-size:10px; color:var(--muted);">{{ count($agentSteps) }} tool calls · Claude claude-sonnet-4-6</span>
                 </div>
 
@@ -255,7 +255,7 @@
             @endphp
             <div style="background:var(--card); border:1px solid var(--gold-dim);">
                 <div style="padding:10px 20px; border-bottom:1px solid var(--gold-dim); display:flex; align-items:center; justify-content:space-between;">
-                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--gold); font-weight:700; text-transform:uppercase;">[ CLAUDE REASONING ]</span>
+                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--gold); font-weight:700; text-transform:uppercase;">CLAUDE REASONING</span>
                     <span style="font-size:9px; color:var(--muted);">{{ count($reasonParts) }} section{{ count($reasonParts) !== 1 ? 's' : '' }}</span>
                 </div>
                 <div style="padding:12px 16px; display:flex; flex-direction:column; gap:6px;">
@@ -299,7 +299,7 @@
             {{-- INSTRUMENT IMAGE --}}
             <div style="background:var(--card); border:1px solid var(--gold-dim);">
                 <div style="padding:10px 16px; border-bottom:1px solid var(--gold-dim);">
-                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--gold); font-weight:700; text-transform:uppercase;">[ INSPECTED IMAGE ]</span>
+                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--gold); font-weight:700; text-transform:uppercase;">INSPECTED IMAGE</span>
                 </div>
                 <div style="padding:12px; position:relative;">
                     @php
@@ -335,9 +335,9 @@
                     canvas.width  = img.naturalWidth;
                     canvas.height = img.naturalHeight;
                     var ctx = canvas.getContext('2d');
-                    ctx.strokeStyle = '#e74c3c';
+                    ctx.strokeStyle = '#FF4A36';
                     ctx.lineWidth   = Math.max(2, img.naturalWidth / 200);
-                    ctx.fillStyle   = 'rgba(231,76,60,0.08)';
+                    ctx.fillStyle   = 'rgba(255,74,54,0.08)';
                     ctx.font        = Math.max(10, img.naturalWidth / 50) + 'px monospace';
                     var boxes = @json($bboxes);
                     boxes.forEach(function(b, i) {
@@ -346,13 +346,13 @@
                         ctx.strokeRect(x, y, w, h);
                         if (b.class_name || b.label) {
                             var lbl = (b.class_name || b.label) + (b.confidence ? ' ' + Math.round(b.confidence * 100) + '%' : '');
-                            ctx.fillStyle = 'rgba(231,76,60,0.85)';
+                            ctx.fillStyle = 'rgba(255,74,54,0.85)';
                             var tw = ctx.measureText(lbl).width + 6;
                             var th = parseInt(ctx.font) + 4;
                             ctx.fillRect(x, y - th, tw, th);
                             ctx.fillStyle = '#fff';
                             ctx.fillText(lbl, x + 3, y - 3);
-                            ctx.fillStyle = 'rgba(231,76,60,0.08)';
+                            ctx.fillStyle = 'rgba(255,74,54,0.08)';
                         }
                     });
                 }
@@ -367,9 +367,9 @@
 
             {{-- QC COST MATRIX (FLAGGED items only) --}}
             @if($verdict === 'FLAGGED' && $costMatrix)
-            <div style="background:var(--card); border:1px solid rgba(243,156,18,0.4); border-top:2px solid var(--flag);">
-                <div style="padding:10px 16px; border-bottom:1px solid rgba(243,156,18,0.2);">
-                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--flag); font-weight:700; text-transform:uppercase;">[ QC DECISION MATRIX ]</span>
+            <div style="background:var(--card); border:1px solid rgba(242,193,78,0.4); border-top:2px solid var(--flag);">
+                <div style="padding:10px 16px; border-bottom:1px solid rgba(242,193,78,0.2);">
+                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--flag); font-weight:700; text-transform:uppercase;">QC DECISION MATRIX</span>
                 </div>
                 <div style="padding:14px 16px; display:flex; flex-direction:column; gap:10px;">
 
@@ -403,7 +403,7 @@
                         <span style="font-size:16px; color:var(--steel);">◈</span>
                     </div>
 
-                    <div style="padding:10px 12px; background:rgba(201,150,62,0.08); border:1px solid var(--gold-dim); margin-top:4px;">
+                    <div style="padding:10px 12px; background:rgba(200,214,229,0.08); border:1px solid var(--gold-dim); margin-top:4px;">
                         <div style="font-size:9px; letter-spacing:0.12em; color:var(--gold); text-transform:uppercase; font-weight:700; margin-bottom:4px;">RECOMMENDATION</div>
                         <div style="font-size:11px; color:var(--text);">{{ $costMatrix['recommendation'] ?? '—' }}</div>
                     </div>

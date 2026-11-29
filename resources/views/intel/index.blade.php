@@ -1,10 +1,10 @@
 <x-app-layout>
     <x-slot name="header">
-        <span style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; color:#8A9BAE; letter-spacing:0.12em; text-transform:uppercase;">
-            [ DAMIAN · QC INTELLIGENCE ] &nbsp;·&nbsp; <span style="font-weight:400; color:rgba(138,155,174,0.5);">Named after · Patron Saint of Medicine &amp; Surgery · twins with St. Cosmas</span>
+        <span style="font-family:'Martian Mono',monospace; font-size:11px; font-weight:700; color:#8592A0; letter-spacing:0.12em; text-transform:uppercase;">
+            [ DAMIAN · QC INTELLIGENCE ] &nbsp;·&nbsp; <span style="font-weight:400; color:rgba(133,146,160,0.5);">Named after · Patron Saint of Medicine &amp; Surgery · twins with St. Cosmas</span>
         </span>
         <a href="{{ route('dashboard') }}"
-           style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8A9BAE; text-decoration:none; letter-spacing:0.08em;">
+           style="font-family:'Martian Mono',monospace; font-size:11px; color:#8592A0; text-decoration:none; letter-spacing:0.08em;">
             ← DASHBOARD
         </a>
     </x-slot>
@@ -23,32 +23,32 @@
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
             gap: 1px;
-            background: rgba(201,150,62,0.1);
+            background: rgba(200,214,229,0.1);
         }
         .damian-meta-cell {
-            background: #060F1E;
+            background: #07090C;
             padding: 10px 16px;
             text-align: center;
         }
         .damian-meta-cell .val {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Martian Mono', monospace;
             font-size: 13px;
             font-weight: 700;
             letter-spacing: 0.06em;
             margin-bottom: 2px;
         }
         .damian-meta-cell .lbl {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Martian Mono', monospace;
             font-size: 9px;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: #8A9BAE;
+            color: #8592A0;
         }
 
         /* ── Chat shell ──────────────────────────────────────────── */
         .damian-shell {
-            background: #060F1E;
-            border: 1px solid rgba(201,150,62,0.2);
+            background: #07090C;
+            border: 1px solid rgba(200,214,229,0.2);
             display: flex;
             flex-direction: column;
             height: 580px;
@@ -57,23 +57,23 @@
         /* Shell header */
         .damian-shell-header {
             padding: 10px 20px;
-            border-bottom: 1px solid rgba(201,150,62,0.15);
+            border-bottom: 1px solid rgba(200,214,229,0.15);
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-shrink: 0;
         }
         .damian-shell-title {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Martian Mono', monospace;
             font-size: 10px;
             font-weight: 700;
-            color: #C9963E;
+            color: #D5DEE7;
             letter-spacing: 0.12em;
         }
         .damian-shell-sub {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Martian Mono', monospace;
             font-size: 9px;
-            color: rgba(138,155,174,0.5);
+            color: rgba(133,146,160,0.5);
             letter-spacing: 0.08em;
         }
 
@@ -89,7 +89,7 @@
         }
         .damian-messages::-webkit-scrollbar { width: 4px; }
         .damian-messages::-webkit-scrollbar-track { background: transparent; }
-        .damian-messages::-webkit-scrollbar-thumb { background: rgba(201,150,62,0.2); border-radius: 2px; }
+        .damian-messages::-webkit-scrollbar-thumb { background: rgba(200,214,229,0.2); border-radius: 2px; }
 
         /* Suggested questions (shown when chat is empty) */
         .damian-suggestions {
@@ -100,9 +100,9 @@
             padding: 30px 0 10px;
         }
         .damian-suggestions-title {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Martian Mono', monospace;
             font-size: 10px;
-            color: rgba(138,155,174,0.4);
+            color: rgba(133,146,160,0.4);
             letter-spacing: 0.1em;
             text-transform: uppercase;
         }
@@ -114,10 +114,10 @@
             max-width: 640px;
         }
         .damian-suggestion-chip {
-            background: rgba(201,150,62,0.06);
-            border: 1px solid rgba(201,150,62,0.2);
-            color: #8A9BAE;
-            font-family: 'JetBrains Mono', monospace;
+            background: rgba(200,214,229,0.06);
+            border: 1px solid rgba(200,214,229,0.2);
+            color: #8592A0;
+            font-family: 'Martian Mono', monospace;
             font-size: 9px;
             letter-spacing: 0.07em;
             padding: 6px 12px;
@@ -126,8 +126,8 @@
             transition: border-color 0.15s, color 0.15s;
         }
         .damian-suggestion-chip:hover {
-            border-color: rgba(201,150,62,0.5);
-            color: #C9963E;
+            border-color: rgba(200,214,229,0.5);
+            color: #D5DEE7;
         }
 
         /* Message bubbles */
@@ -152,20 +152,20 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Martian Mono', monospace;
             font-size: 9px;
             font-weight: 700;
             letter-spacing: 0.05em;
         }
         .msg-avatar.user {
-            background: rgba(201,150,62,0.15);
-            border: 1px solid rgba(201,150,62,0.3);
-            color: #C9963E;
+            background: rgba(200,214,229,0.15);
+            border: 1px solid rgba(200,214,229,0.3);
+            color: #D5DEE7;
         }
         .msg-avatar.damian {
-            background: rgba(74,124,158,0.15);
-            border: 1px solid rgba(74,124,158,0.3);
-            color: #4A7C9E;
+            background: rgba(163,175,188,0.15);
+            border: 1px solid rgba(163,175,188,0.3);
+            color: #A3AFBC;
         }
 
         /* Bubble */
@@ -176,29 +176,29 @@
         }
         .msg-content {
             padding: 12px 16px;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Martian Mono', monospace;
             font-size: 11px;
             line-height: 1.75;
             white-space: pre-wrap;
             word-break: break-word;
         }
         .msg-row.user .msg-content {
-            background: rgba(201,150,62,0.1);
-            border: 1px solid rgba(201,150,62,0.25);
-            color: #E8EDF2;
+            background: rgba(200,214,229,0.1);
+            border: 1px solid rgba(200,214,229,0.25);
+            color: #D5DEE7;
             border-radius: 2px 0 2px 2px;
         }
         .msg-row.damian .msg-content {
             background: rgba(11,31,58,0.8);
-            border: 1px solid rgba(74,124,158,0.25);
+            border: 1px solid rgba(163,175,188,0.25);
             color: #C8D8E8;
             border-radius: 0 2px 2px 2px;
         }
         .msg-meta {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Martian Mono', monospace;
             font-size: 8px;
             letter-spacing: 0.07em;
-            color: rgba(138,155,174,0.4);
+            color: rgba(133,146,160,0.4);
             text-transform: uppercase;
         }
         .msg-row.user .msg-meta { text-align: right; }
@@ -210,13 +210,13 @@
             gap: 4px;
             padding: 12px 16px;
             background: rgba(11,31,58,0.8);
-            border: 1px solid rgba(74,124,158,0.25);
+            border: 1px solid rgba(163,175,188,0.25);
             width: fit-content;
         }
         .typing-dot {
             width: 5px;
             height: 5px;
-            background: #4A7C9E;
+            background: #A3AFBC;
             border-radius: 50%;
             animation: typingPulse 1.2s ease-in-out infinite;
         }
@@ -229,7 +229,7 @@
 
         /* ── Input bar ───────────────────────────────────────────── */
         .damian-input-bar {
-            border-top: 1px solid rgba(201,150,62,0.15);
+            border-top: 1px solid rgba(200,214,229,0.15);
             padding: 12px 16px;
             display: flex;
             gap: 10px;
@@ -240,9 +240,9 @@
         #questionInput {
             flex: 1;
             background: rgba(11,31,58,0.6);
-            border: 1px solid rgba(74,124,158,0.25);
-            color: #E8EDF2;
-            font-family: 'JetBrains Mono', monospace;
+            border: 1px solid rgba(163,175,188,0.25);
+            color: #D5DEE7;
+            font-family: 'Martian Mono', monospace;
             font-size: 11px;
             line-height: 1.5;
             padding: 9px 14px;
@@ -253,13 +253,13 @@
             overflow-y: auto;
             transition: border-color 0.15s;
         }
-        #questionInput::placeholder { color: rgba(138,155,174,0.35); }
-        #questionInput:focus { border-color: rgba(201,150,62,0.4); }
+        #questionInput::placeholder { color: rgba(133,146,160,0.35); }
+        #questionInput:focus { border-color: rgba(200,214,229,0.4); }
         #sendBtn {
-            background: #C9963E;
-            color: #060F1E;
+            background: #D5DEE7;
+            color: #07090C;
             border: none;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Martian Mono', monospace;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.1em;
@@ -276,9 +276,9 @@
             cursor: not-allowed;
         }
         .input-hint {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Martian Mono', monospace;
             font-size: 8px;
-            color: rgba(138,155,174,0.3);
+            color: rgba(133,146,160,0.3);
             letter-spacing: 0.07em;
             flex-shrink: 0;
             align-self: flex-end;
@@ -291,15 +291,15 @@
         {{-- ── Metadata strip ────────────────────────────────────── --}}
         <div class="damian-meta-strip">
             <div class="damian-meta-cell">
-                <div class="val" style="color:#C9963E;">NL → SQL</div>
+                <div class="val" style="color:#D5DEE7;">NL → SQL</div>
                 <div class="lbl">Claude Translates</div>
             </div>
             <div class="damian-meta-cell">
-                <div class="val" style="color:#2ECC71;">READ-ONLY</div>
+                <div class="val" style="color:#4CC38A;">READ-ONLY</div>
                 <div class="lbl">No Data Modified</div>
             </div>
             <div class="damian-meta-cell">
-                <div class="val" style="color:#4A7C9E;">21 CFR</div>
+                <div class="val" style="color:#A3AFBC;">21 CFR</div>
                 <div class="lbl">Audit Logged</div>
             </div>
         </div>
@@ -309,7 +309,7 @@
 
             {{-- Shell header --}}
             <div class="damian-shell-header">
-                <span class="damian-shell-title">[ DAMIAN · QC INTELLIGENCE ]</span>
+                <span class="damian-shell-title">DAMIAN · QC INTELLIGENCE</span>
                 <span class="damian-shell-sub">NAMED AFTER · PATRON SAINT OF MEDICINE &amp; SURGERY · TWINS WITH ST. COSMAS</span>
             </div>
 

@@ -4,17 +4,17 @@ import './App.css'
 
 const API_BASE = import.meta.env.VITE_API_BASE ?? '/api/react'
 
-const BG    = '#060F1E'
-const NAVY  = '#0B1F3A'
-const G     = '#C9963E'
-const STEEL = '#4A7C9E'
-const CARD  = '#0d1f3c'
+const BG    = '#07090C'
+const NAVY  = '#0C1015'
+const G     = '#D5DEE7'
+const STEEL = '#A3AFBC'
+const CARD  = '#0C1015'
 const T1    = '#FFFFFF'
-const T2    = '#8899AA'
-const PASS  = '#2ECC71'
-const FAIL  = '#E74C3C'
+const T2    = '#8592A0'
+const PASS  = '#4CC38A'
+const FAIL  = '#FF4A36'
 
-const MONO = "'JetBrains Mono','IBM Plex Mono','Courier New',monospace"
+const MONO = "'Martian Mono','Courier New',monospace"
 
 // ── Demo sample presets ───────────────────────────────────────────────────────
 const SAMPLE_PRESETS = [
@@ -27,7 +27,7 @@ const SAMPLE_PRESETS = [
 
 const card = (extra = {}) => ({
   background: CARD,
-  borderTop: `1px solid rgba(201,150,62,0.12)`,
+  borderTop: `1px solid rgba(200,214,229,0.12)`,
   borderRight: 'none',
   borderBottom: 'none',
   borderLeft: 'none',
@@ -66,7 +66,7 @@ function Indicator({ ok, label, detail }) {
   const color      = ok === null ? T2 : ok ? PASS : FAIL
   const statusText = ok === null ? 'CHECKING' : ok ? (detail || 'READY') : 'OFFLINE'
   return (
-    <div style={{ display:'flex', alignItems:'center', gap:10, padding:'7px 0', borderBottom:`1px solid rgba(201,150,62,0.07)` }}>
+    <div style={{ display:'flex', alignItems:'center', gap:10, padding:'7px 0', borderBottom:`1px solid rgba(200,214,229,0.07)` }}>
       <span className={ok === true ? 'dot dot-live' : 'dot'} style={{ '--dc': color }} />
       <span style={{ flex:1, color:T2, fontSize:12, letterSpacing:0.3 }}>{label}</span>
       <span style={{ color, fontSize:10, fontWeight:700, letterSpacing:1.5 }}>{statusText}</span>
@@ -257,7 +257,7 @@ export default function App() {
   return (
     <div style={{ minHeight:'100vh', background:BG, color:T1, fontFamily:MONO }}>
       <style>{`
-        .grid-3col { display:grid; grid-template-columns:280px 1fr 320px; gap:1px; padding:16px; align-items:start; background:rgba(201,150,62,0.1); }
+        .grid-3col { display:grid; grid-template-columns:280px 1fr 320px; gap:1px; padding:16px; align-items:start; background:rgba(200,214,229,0.1); }
         @media (max-width: 900px) {
           .grid-3col { grid-template-columns: 1fr !important; }
           .grid-3col > div { width: 100%; }
@@ -293,7 +293,7 @@ export default function App() {
           </div>
 
           {/* Step ticker */}
-          <div style={{ color: '#4A7C9E', fontSize: 11, letterSpacing: 2, marginBottom: 32 }}>
+          <div style={{ color: '#A3AFBC', fontSize: 11, letterSpacing: 2, marginBottom: 32 }}>
             RUNNING 5-TOOL AGENTIC LOOP · CLAUDE + YOLO
           </div>
 
@@ -313,7 +313,7 @@ export default function App() {
               <svg width="8" height="8" viewBox="0 0 8 8">
                 <circle cx="4" cy="4" r="3" fill={G} opacity="0.7"/>
               </svg>
-              <span style={{ color: '#8899AA', fontSize: 10, letterSpacing: 2 }}>{step}</span>
+              <span style={{ color: '#8592A0', fontSize: 10, letterSpacing: 2 }}>{step}</span>
             </div>
           ))}
 
@@ -321,16 +321,16 @@ export default function App() {
           <div style={{
             marginTop: 40,
             padding: '10px 24px',
-            border: '1px solid rgba(231,76,60,0.4)',
-            background: 'rgba(231,76,60,0.06)',
+            border: '1px solid rgba(255,74,54,0.4)',
+            background: 'rgba(255,74,54,0.06)',
             display: 'flex', alignItems: 'center', gap: 10,
           }}>
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <path d="M7 1L13 12H1L7 1Z" stroke="#E74C3C" strokeWidth="1.5" fill="none"/>
-              <line x1="7" y1="5" x2="7" y2="8.5" stroke="#E74C3C" strokeWidth="1.5" strokeLinecap="round"/>
-              <circle cx="7" cy="10.5" r="0.7" fill="#E74C3C"/>
+              <path d="M7 1L13 12H1L7 1Z" stroke="#FF4A36" strokeWidth="1.5" fill="none"/>
+              <line x1="7" y1="5" x2="7" y2="8.5" stroke="#FF4A36" strokeWidth="1.5" strokeLinecap="round"/>
+              <circle cx="7" cy="10.5" r="0.7" fill="#FF4A36"/>
             </svg>
-            <span style={{ color: '#E74C3C', fontSize: 10, fontWeight: 700, letterSpacing: 2 }}>
+            <span style={{ color: '#FF4A36', fontSize: 10, fontWeight: 700, letterSpacing: 2 }}>
               DO NOT CLOSE OR REFRESH — ANALYSIS IN PROGRESS
             </span>
           </div>
@@ -341,7 +341,7 @@ export default function App() {
       <header style={{
         height: 56,
         background: NAVY,
-        borderBottom: `1px solid rgba(201,150,62,0.2)`,
+        borderBottom: `1px solid rgba(200,214,229,0.2)`,
         display: 'flex',
         alignItems: 'center',
         padding: '0 20px',
@@ -354,7 +354,7 @@ export default function App() {
         {/* Logo lockup */}
         <div style={{ display:'flex', alignItems:'center', gap:10 }}>
           <ShieldMark size={30} />
-          <div style={{ display:'flex', alignItems:'baseline', gap:8, paddingRight:20, borderRight:`1px solid rgba(201,150,62,0.25)` }}>
+          <div style={{ display:'flex', alignItems:'baseline', gap:8, paddingRight:20, borderRight:`1px solid rgba(200,214,229,0.25)` }}>
             <span style={{ fontFamily:'Georgia,serif', fontSize:18, fontWeight:700, color:T1, letterSpacing:2 }}>COSMAS</span>
             <span style={{ fontSize:13, fontWeight:600, color:STEEL, letterSpacing:3 }}>SENTRY</span>
           </div>
@@ -371,7 +371,7 @@ export default function App() {
       {/* ── Blade app nav strip ── */}
       <div style={{
         display:'flex', alignItems:'center', gap:'0',
-        background:'rgba(13,21,38,0.95)', borderBottom:'1px solid rgba(201,150,62,0.2)',
+        background:'rgba(13,21,38,0.95)', borderBottom:'1px solid rgba(200,214,229,0.2)',
         padding:'0 20px', height:'32px', flexShrink:0,
       }}>
         <span style={{fontSize:'9px',letterSpacing:'0.14em',color:'rgba(107,127,153,0.6)',textTransform:'uppercase',marginRight:'16px'}}>
@@ -388,10 +388,10 @@ export default function App() {
             fontSize:'9px', letterSpacing:'0.13em', color:'#6b7f99',
             textDecoration:'none', textTransform:'uppercase',
             padding:'0 14px', height:'100%', display:'flex', alignItems:'center',
-            borderRight:'1px solid rgba(201,150,62,0.12)',
+            borderRight:'1px solid rgba(200,214,229,0.12)',
             transition:'color 0.15s, background 0.15s',
           }}
-          onMouseEnter={e=>{e.currentTarget.style.color='#d4dde8';e.currentTarget.style.background='rgba(201,150,62,0.06)';}}
+          onMouseEnter={e=>{e.currentTarget.style.color='#d4dde8';e.currentTarget.style.background='rgba(200,214,229,0.06)';}}
           onMouseLeave={e=>{e.currentTarget.style.color='#6b7f99';e.currentTarget.style.background='transparent';}}
           >{label}</a>
         ))}
@@ -463,13 +463,13 @@ export default function App() {
               onDrop={onDrop}
               onClick={() => !inspecting && inputRef.current?.click()}
               style={{
-                border: `1px solid ${dragging ? G : 'rgba(201,150,62,0.4)'}`,
+                border: `1px solid ${dragging ? G : 'rgba(200,214,229,0.4)'}`,
                 borderRadius: 0,
                 padding: imagePreview ? 0 : '28px 16px',
                 cursor: inspecting ? 'wait' : 'pointer',
                 textAlign: 'center',
                 transition: 'all 0.2s ease',
-                background: dragging ? 'rgba(201,150,62,0.05)' : 'transparent',
+                background: dragging ? 'rgba(200,214,229,0.05)' : 'transparent',
                 overflow: 'hidden',
                 position: 'relative',
               }}
@@ -518,8 +518,8 @@ export default function App() {
             {uploadError && (
               <div style={{
                 marginTop:12, padding:'9px 12px',
-                background:'rgba(231,76,60,0.08)',
-                border:'1px solid rgba(231,76,60,0.5)',
+                background:'rgba(255,74,54,0.08)',
+                border:'1px solid rgba(255,74,54,0.5)',
                 borderRadius:0, color:FAIL, fontSize:12, fontFamily:MONO,
               }}>
                 {uploadError}
@@ -540,7 +540,7 @@ export default function App() {
                       style={{
                         display:'flex', alignItems:'center', justifyContent:'space-between',
                         background:'transparent',
-                        border:'1px solid rgba(201,150,62,0.18)',
+                        border:'1px solid rgba(200,214,229,0.18)',
                         borderRadius:0, padding:'6px 10px',
                         cursor: inspecting ? 'wait' : 'pointer',
                         color:T1, fontFamily:MONO, fontSize:11, letterSpacing:0.5,
@@ -549,12 +549,12 @@ export default function App() {
                         opacity: inspecting ? 0.5 : 1,
                       }}
                       onMouseEnter={e => {
-                        e.currentTarget.style.background = 'rgba(201,150,62,0.06)'
-                        e.currentTarget.style.borderColor = 'rgba(201,150,62,0.45)'
+                        e.currentTarget.style.background = 'rgba(200,214,229,0.06)'
+                        e.currentTarget.style.borderColor = 'rgba(200,214,229,0.45)'
                       }}
                       onMouseLeave={e => {
                         e.currentTarget.style.background = 'transparent'
-                        e.currentTarget.style.borderColor = 'rgba(201,150,62,0.18)'
+                        e.currentTarget.style.borderColor = 'rgba(200,214,229,0.18)'
                       }}
                     >
                       <span style={{ color:T2, fontSize:10 }}>{s.label}</span>
@@ -580,7 +580,7 @@ export default function App() {
                 ['Duration',   `${result.processing_time_ms} ms`],
                 ['Detections', result.detection_count],
               ].map(([k,v]) => (
-                <div key={k} style={{ display:'flex', justifyContent:'space-between', alignItems:'baseline', padding:'5px 0', borderBottom:'1px solid rgba(201,150,62,0.06)' }}>
+                <div key={k} style={{ display:'flex', justifyContent:'space-between', alignItems:'baseline', padding:'5px 0', borderBottom:'1px solid rgba(200,214,229,0.06)' }}>
                   <span style={{ color:T2, fontSize:11 }}>{k}</span>
                   <span style={{ color:T1, fontSize:11, fontWeight:500, maxWidth:160, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap', textAlign:'right' }}>{v}</span>
                 </div>
@@ -595,7 +595,7 @@ export default function App() {
           {/* Verdict Panel */}
           <div style={{
             background: verdictBg,
-            border: result ? `2px solid ${verdictBg}` : '1px solid rgba(201,150,62,0.18)',
+            border: result ? `2px solid ${verdictBg}` : '1px solid rgba(200,214,229,0.18)',
             borderRadius: 0,
             minHeight: 300,
             display: 'flex',
@@ -610,7 +610,7 @@ export default function App() {
             <div style={{
               fontSize: 100,
               fontWeight: 900,
-              color: result ? 'rgba(255,255,255,0.97)' : 'rgba(201,150,62,0.2)',
+              color: result ? 'rgba(255,255,255,0.97)' : 'rgba(200,214,229,0.2)',
               letterSpacing: -3,
               lineHeight: 0.88,
               textShadow: result ? '0 6px 32px rgba(0,0,0,0.25)' : 'none',
@@ -646,7 +646,7 @@ export default function App() {
                 </div>
               </>
             ) : (
-              <div style={{ color:'rgba(201,150,62,0.35)', fontSize:13, letterSpacing:3, marginTop:16 }}>
+              <div style={{ color:'rgba(200,214,229,0.35)', fontSize:13, letterSpacing:3, marginTop:16 }}>
                 AWAITING INSPECTION
               </div>
             )}
@@ -655,7 +655,7 @@ export default function App() {
           {/* Image Viewer with SVG bounding box overlay */}
           {imagePreview ? (
             <div style={{
-              border: `1px solid rgba(201,150,62,0.5)`,
+              border: `1px solid rgba(200,214,229,0.5)`,
               borderRadius: 0,
               overflow: 'hidden',
               background: CARD,
@@ -663,7 +663,7 @@ export default function App() {
               <div style={{
                 padding:'8px 14px',
                 background: NAVY,
-                borderBottom:'1px solid rgba(201,150,62,0.3)',
+                borderBottom:'1px solid rgba(200,214,229,0.3)',
                 fontSize:10, color:T2, letterSpacing:2, fontFamily:MONO,
                 display:'flex', alignItems:'center', justifyContent:'space-between',
               }}>
@@ -740,7 +740,7 @@ export default function App() {
                     </div>
                   ))}
                 </div>
-                <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'8px 0', borderTop:'1px solid rgba(201,150,62,0.1)' }}>
+                <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'8px 0', borderTop:'1px solid rgba(200,214,229,0.1)' }}>
                   <span style={{ color:T2, fontSize:12 }}>Total Inspected</span>
                   <span style={{ color:T1, fontSize:20, fontWeight:700, fontVariantNumeric:'tabular-nums' }}>{stats.total_inspections}</span>
                 </div>
@@ -761,12 +761,12 @@ export default function App() {
             {chartData.length > 0 ? (
               <ResponsiveContainer width="100%" height={180}>
                 <BarChart data={chartData} margin={{ top:4, right:4, left:-26, bottom:0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(201,150,62,0.07)" vertical={false}/>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(200,214,229,0.07)" vertical={false}/>
                   <XAxis
                     dataKey="name"
                     tick={{ fontSize:9, fill:T2 }}
                     tickFormatter={v => v.slice(0,5)}
-                    axisLine={{ stroke:'rgba(201,150,62,0.15)' }}
+                    axisLine={{ stroke:'rgba(200,214,229,0.15)' }}
                     tickLine={false}
                   />
                   <YAxis
@@ -776,10 +776,10 @@ export default function App() {
                     tickLine={false}
                   />
                   <Tooltip
-                    contentStyle={{ background:NAVY, border:`1px solid rgba(201,150,62,0.4)`, borderRadius:0, fontSize:11, fontFamily:MONO }}
+                    contentStyle={{ background:NAVY, border:`1px solid rgba(200,214,229,0.4)`, borderRadius:0, fontSize:11, fontFamily:MONO }}
                     labelStyle={{ color:T1, fontWeight:600 }}
                     itemStyle={{ color:STEEL }}
-                    cursor={{ fill:'rgba(201,150,62,0.05)' }}
+                    cursor={{ fill:'rgba(200,214,229,0.05)' }}
                   />
                   <Bar dataKey="count" fill={STEEL} radius={0}/>
                 </BarChart>
@@ -804,8 +804,8 @@ export default function App() {
                   <div key={i} style={{
                     display:'flex', alignItems:'center', gap:8,
                     padding:'7px 10px', borderRadius:0,
-                    background: i === 0 ? 'rgba(201,150,62,0.06)' : 'transparent',
-                    border: i === 0 ? '1px solid rgba(201,150,62,0.25)' : '1px solid transparent',
+                    background: i === 0 ? 'rgba(200,214,229,0.06)' : 'transparent',
+                    border: i === 0 ? '1px solid rgba(200,214,229,0.25)' : '1px solid transparent',
                     transition:'background 0.2s',
                   }}>
                     <span style={{
@@ -829,7 +829,7 @@ export default function App() {
       </div>
 
       {/* ═══════════════════════════════════════ BOTTOM PANEL */}
-      <div style={{ padding:'1px 16px 24px', background:'rgba(201,150,62,0.08)', borderTop:'1px solid rgba(201,150,62,0.15)' }}>
+      <div style={{ padding:'1px 16px 24px', background:'rgba(200,214,229,0.08)', borderTop:'1px solid rgba(200,214,229,0.15)' }}>
         <div style={card()}>
           <div style={{ display:'flex', alignItems:'center', gap:12, marginBottom:16 }}>
             <div style={hdr}>[ INSPECTION HISTORY ]</div>
@@ -865,7 +865,7 @@ export default function App() {
                       <th key={h} style={{
                         padding:'8px 12px', textAlign:'left',
                         color:T2, fontSize:10, fontWeight:600, letterSpacing:1,
-                        borderBottom:`1px solid rgba(201,150,62,0.2)`,
+                        borderBottom:`1px solid rgba(200,214,229,0.2)`,
                         whiteSpace:'nowrap',
                         position:'sticky', top:0, background:CARD, zIndex:1,
                       }}>{h}</th>
@@ -874,7 +874,7 @@ export default function App() {
                 </thead>
                 <tbody>
                   {historyData.records.map((r, i) => (
-                    <tr key={i} style={{ background: i % 2 === 0 ? '#0d1f3c' : '#091628', transition:'background 0.15s' }}>
+                    <tr key={i} style={{ background: i % 2 === 0 ? '#0C1015' : '#091628', transition:'background 0.15s' }}>
                       <td style={{ padding:'7px 12px', color:T2, whiteSpace:'nowrap', fontVariantNumeric:'tabular-nums', fontSize:11 }}>
                         {r.iso8601_timestamp?.slice(0,19).replace('T',' ')}
                       </td>
