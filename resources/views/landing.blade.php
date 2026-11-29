@@ -11,6 +11,7 @@
         @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:0.4} }
         .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
     </style>
+    <link rel="stylesheet" href="/css/cosmas-premium.css">
 </head>
 <body class="bg-gray-950 text-white">
 

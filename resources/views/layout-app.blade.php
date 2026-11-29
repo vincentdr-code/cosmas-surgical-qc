@@ -5,9 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name', 'COSMAS DAMIAN') }}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
     /* ═══════════════════════════════════════════════════════════════
@@ -16,22 +13,22 @@
     ═══════════════════════════════════════════════════════════════ */
     *, *::before, *::after { box-sizing: border-box; border-radius: 0 !important; }
     :root {
-        --bg:        #080808;
+        --bg:        #07090C;
         --navy:      #0e0e0e;
         --card:      #121212;
-        --gold:      #C9963E;
-        --gold-dim:  rgba(201,150,62,0.18);
+        --gold:      #D5DEE7;
+        --gold-dim:  rgba(200,214,229,0.18);
         --gold-light:#E8C97A;
-        --steel:     #4A7C9E;
+        --steel:     #A3AFBC;
         --ch-hi:     #f2f2f2;
         --ch-mid:    #b4b4b4;
         --ch-lo:     #686868;
-        --text:      #E8EDF2;
-        --muted:     #8A9BAE;
+        --text:      #D5DEE7;
+        --muted:     #8592A0;
         --pass:      #4CAF82;
         --fail:      #E05555;
-        --flag:      #F39C12;
-        --font:      'JetBrains Mono', 'IBM Plex Mono', 'Courier New', monospace;
+        --flag:      #F2C14E;
+        --font:      'Martian Mono', 'Courier New', monospace;
     }
     html, body { background: var(--bg) !important; color: var(--text) !important; font-family: var(--font) !important; font-size: 13px; margin: 0; padding: 0; min-height: 100vh; }
     body::after {
@@ -58,7 +55,7 @@
     input, select, textarea { background: var(--bg) !important; border: 1px solid rgba(255,255,255,0.08) !important; color: var(--text) !important; font-family: var(--font) !important; }
     input::placeholder, textarea::placeholder { color: var(--muted) !important; opacity: 0.6; }
     input:focus, select:focus, textarea:focus { outline: 1px solid var(--gold) !important; box-shadow: 0 0 0 1px var(--gold-dim) !important; border-color: var(--gold) !important; }
-    input[type="checkbox"], input[type="radio"] { background: transparent !important; border: 2px solid rgba(201,150,62,0.55) !important; width: 16px !important; height: 16px !important; cursor: pointer !important; flex-shrink: 0 !important; accent-color: var(--gold) !important; }
+    input[type="checkbox"], input[type="radio"] { background: transparent !important; border: 2px solid rgba(200,214,229,0.55) !important; width: 16px !important; height: 16px !important; cursor: pointer !important; flex-shrink: 0 !important; accent-color: var(--gold) !important; }
     input[type="checkbox"]:hover, input[type="radio"]:hover { border-color: var(--gold) !important; }
     input[type="checkbox"]:focus, input[type="radio"]:focus { outline: none !important; box-shadow: 0 0 0 2px var(--gold-dim) !important; border-color: var(--gold) !important; }
     button, .btn, [type="submit"], [type="button"], [type="reset"] { font-family: var(--font) !important; cursor: pointer; }
@@ -103,8 +100,8 @@
     /* ── BADGES ── */
     .badge-pass { background: rgba(74,207,130,0.12);  color: var(--pass); padding: 2px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
     .badge-fail { background: rgba(224,85,85,0.12);   color: var(--fail); padding: 2px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
-    .badge-flag { background: rgba(243,156,18,0.12);  color: var(--flag); padding: 2px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
-    .badge-grey { background: rgba(138,155,174,0.12); color: var(--muted); padding: 2px 8px; font-size: 11px; font-weight: 700; }
+    .badge-flag { background: rgba(242,193,78,0.12);  color: var(--flag); padding: 2px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+    .badge-grey { background: rgba(133,146,160,0.12); color: var(--muted); padding: 2px 8px; font-size: 11px; font-weight: 700; }
     /* ── DROP ZONE ── */
     .drop-zone {
         border: 2px dashed rgba(255,255,255,0.1); background: var(--navy);
@@ -118,12 +115,12 @@
             repeating-linear-gradient(90deg, rgba(255,255,255,0.008) 0px, rgba(255,255,255,0.008) 1px, transparent 1px, transparent 20px);
     }
     .drop-zone > * { position: relative; z-index: 1; }
-    .drop-zone:hover, .drop-zone.dragover { border-color: var(--gold); background: rgba(201,150,62,0.04); }
+    .drop-zone:hover, .drop-zone.dragover { border-color: var(--gold); background: rgba(200,214,229,0.04); }
     /* ── SCROLLBAR ── */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(201,150,62,0.5); }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(200,214,229,0.5); }
     </style>
     @stack('styles')
     <link rel="stylesheet" href="/css/cosmas-premium.css">

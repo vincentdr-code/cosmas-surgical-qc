@@ -3,7 +3,7 @@
         <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
             <div>
                 <div style="font-size:9px; letter-spacing:0.18em; color:var(--gold); text-transform:uppercase; font-weight:600; margin-bottom:4px;">
-                    [ COMMAND CENTER ]
+                    COMMAND CENTER
                 </div>
                 <h2 style="font-size:16px; font-weight:700; color:var(--text); letter-spacing:0.04em;">
                     COSMAS · DAMIAN
@@ -35,7 +35,7 @@
 
         <a href="{{ route('inspections.upload') }}" style="text-decoration:none;">
             <div style="background:var(--card); border:1px solid var(--gold); padding:24px 22px; display:flex; align-items:center; gap:16px; transition:background 0.15s; cursor:pointer;"
-                 onmouseover="this.style.background='rgba(201,150,62,0.08)'" onmouseout="this.style.background='var(--card)'">
+                 onmouseover="this.style.background='rgba(200,214,229,0.08)'" onmouseout="this.style.background='var(--card)'">
                 <div style="font-size:28px; color:var(--gold); flex-shrink:0;">◎</div>
                 <div>
                     <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">INSPECT</div>
@@ -76,7 +76,7 @@
             {{-- PIPELINE ──────────────────────────────────────────── --}}
             <div style="background:var(--card); border:1px solid var(--gold-dim);">
                 <div style="padding:12px 20px; border-bottom:1px solid var(--gold-dim);">
-                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--gold); font-weight:700; text-transform:uppercase;">[ 5-STEP INSPECTION PIPELINE ]</span>
+                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--gold); font-weight:700; text-transform:uppercase;">5-STEP INSPECTION PIPELINE</span>
                 </div>
                 <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:0;">
                     @php
@@ -105,7 +105,7 @@
             {{-- RECENT INSPECTIONS ─────────────────────────────────── --}}
             <div style="background:var(--card); border:1px solid var(--gold-dim);">
                 <div style="padding:12px 20px; border-bottom:1px solid var(--gold-dim); display:flex; align-items:center; justify-content:space-between;">
-                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--gold); font-weight:700; text-transform:uppercase;">[ RECENT INSPECTIONS ]</span>
+                    <span style="font-size:9px; letter-spacing:0.16em; color:var(--gold); font-weight:700; text-transform:uppercase;">RECENT INSPECTIONS</span>
                     <a href="{{ route('inspections.audit-log') }}"
                        style="font-size:9px; letter-spacing:0.1em; color:var(--muted); text-decoration:none; text-transform:uppercase;">VIEW ALL →</a>
                 </div>
@@ -114,13 +114,13 @@
                     $pf = strtoupper($ins->pass_fail ?? '');
                     $vc = $pf === 'PASS' ? 'var(--pass)' : ($pf === 'FAIL' ? 'var(--fail)' : 'var(--flag)');
                 @endphp
-                <div style="display:flex; align-items:center; gap:16px; padding:12px 20px; border-bottom:1px solid rgba(201,150,62,0.08);">
+                <div style="display:flex; align-items:center; gap:16px; padding:12px 20px; border-bottom:1px solid rgba(200,214,229,0.08);">
                     <span style="font-size:10px; color:var(--muted); width:32px; flex-shrink:0;">#{{ $ins->id }}</span>
                     <span style="font-size:10px; font-weight:700; color:{{ $vc }}; width:52px; flex-shrink:0; letter-spacing:0.08em;">{{ $pf }}</span>
                     <span style="font-size:11px; color:var(--text); flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
                         {{ $ins->defect_type ?? 'No Defect' }}
                     </span>
-                    <span style="font-size:10px; color:var(--muted); flex-shrink:0;">{{ $ins->confidence ?? 0 }}%</span>
+                    <span style="font-size:10px; color:var(--muted); flex-shrink:0;">{{ ($c = (float) ($ins->confidence ?? 0)) <= 1 ? round($c * 100, 1) : round($c, 1) }}%</span>
                     <span style="font-size:10px; color:var(--muted); flex-shrink:0;">{{ $ins->created_at->format('M d H:i') }}</span>
                     <a href="{{ route('inspections.results', $ins->id) }}"
                        style="font-size:9px; letter-spacing:0.1em; color:var(--gold); text-decoration:none; flex-shrink:0;">VIEW</a>
@@ -149,7 +149,7 @@
                     ];
                 @endphp
                 @foreach($statusItems as $item)
-                <div style="display:flex; align-items:center; justify-content:space-between; padding:6px 0; border-bottom:1px solid rgba(201,150,62,0.06);">
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:6px 0; border-bottom:1px solid rgba(200,214,229,0.06);">
                     <span style="font-size:10px; color:var(--muted); letter-spacing:0.08em;">{{ $item['label'] }}</span>
                     <span style="font-size:10px; font-weight:700; color:{{ $item['color'] }}; letter-spacing:0.08em;">● {{ $item['status'] }}</span>
                 </div>

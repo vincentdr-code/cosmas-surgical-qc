@@ -1,10 +1,10 @@
 <x-app-layout>
     <x-slot name="header">
-        <span style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; color:#8A9BAE; letter-spacing:0.12em; text-transform:uppercase;">
-            [ NEW INSPECTION ]
+        <span style="font-family:'Martian Mono',monospace; font-size:11px; font-weight:700; color:#8592A0; letter-spacing:0.12em; text-transform:uppercase;">
+            NEW INSPECTION
         </span>
         <a href="{{ route('dashboard') }}"
-           style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8A9BAE; text-decoration:none; letter-spacing:0.08em;">
+           style="font-family:'Martian Mono',monospace; font-size:11px; color:#8592A0; text-decoration:none; letter-spacing:0.08em;">
             ← DASHBOARD
         </a>
     </x-slot>
@@ -12,12 +12,12 @@
     {{-- ─── UPLOAD FORM ───────────────────────────────────────────── --}}
     <div id="uploadSection" style="max-width:800px; margin:0 auto;">
         @if(session('error'))
-        <div style="background:rgba(231,76,60,0.12); border:1px solid rgba(231,76,60,0.4); border-left:3px solid #E74C3C; padding:14px 20px; margin-bottom:20px; color:#E8EDF2; font-size:12px; font-family:'JetBrains Mono',monospace;">
+        <div style="background:rgba(255,74,54,0.12); border:1px solid rgba(255,74,54,0.4); border-left:3px solid #FF4A36; padding:14px 20px; margin-bottom:20px; color:#D5DEE7; font-size:12px; font-family:'Martian Mono',monospace;">
             ⚠ {{ session('error') }}
         </div>
         @endif
         @if($errors->any())
-        <div style="background:rgba(231,76,60,0.12); border:1px solid rgba(231,76,60,0.4); border-left:3px solid #E74C3C; padding:14px 20px; margin-bottom:20px; color:#E8EDF2; font-size:12px; font-family:'JetBrains Mono',monospace;">
+        <div style="background:rgba(255,74,54,0.12); border:1px solid rgba(255,74,54,0.4); border-left:3px solid #FF4A36; padding:14px 20px; margin-bottom:20px; color:#D5DEE7; font-size:12px; font-family:'Martian Mono',monospace;">
             @foreach($errors->all() as $error)
                 <div>⚠ {{ $error }}</div>
             @endforeach
@@ -25,19 +25,19 @@
         @endif
 
         <div class="tac-card">
-            <div class="tac-label" style="margin-bottom:24px;">[ SUBMIT INSPECTION ]</div>
+            <div class="tac-label" style="margin-bottom:24px;">SUBMIT INSPECTION</div>
             <form id="inspectForm" enctype="multipart/form-data">
                 @csrf
                 {{-- Drop Zone --}}
                 <div class="drop-zone" id="dropZone" onclick="document.getElementById('imageInput').click();">
                     <div id="dropText">
-                        <div style="font-size:32px; color:rgba(201,150,62,0.3); margin-bottom:12px;">⬆</div>
-                        <div style="color:#8A9BAE; font-size:12px; margin-bottom:4px;">DROP IMAGE HERE OR CLICK TO BROWSE</div>
-                        <div style="color:rgba(138,155,174,0.6); font-size:10px; letter-spacing:0.08em;">JPG · PNG · WEBP · MAX 20MB</div>
+                        <div style="font-size:32px; color:rgba(200,214,229,0.3); margin-bottom:12px;">⬆</div>
+                        <div style="color:#8592A0; font-size:12px; margin-bottom:4px;">DROP IMAGE HERE OR CLICK TO BROWSE</div>
+                        <div style="color:rgba(133,146,160,0.6); font-size:10px; letter-spacing:0.08em;">JPG · PNG · WEBP · MAX 20MB</div>
                     </div>
                     <div id="previewBox" style="display:none; margin-top:12px;">
-                        <img id="previewImg" style="max-height:240px; max-width:100%; object-fit:contain; border:1px solid rgba(201,150,62,0.2);" />
-                        <div id="previewName" style="color:#C9963E; font-size:11px; margin-top:8px;"></div>
+                        <img id="previewImg" style="max-height:240px; max-width:100%; object-fit:contain; border:1px solid rgba(200,214,229,0.2);" />
+                        <div id="previewName" style="color:#D5DEE7; font-size:11px; margin-top:8px;"></div>
                     </div>
                 </div>
                 <input type="file" id="imageInput" name="image" accept="image/*" style="display:none;" onchange="handleFile(this.files[0])">
@@ -45,36 +45,36 @@
                 {{-- Metadata Row --}}
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px;">
                     <div>
-                        <label style="display:block; font-size:10px; letter-spacing:0.1em; color:#8A9BAE; font-weight:600; margin-bottom:6px; text-transform:uppercase; font-family:'JetBrains Mono',monospace;">INSTRUMENT ID</label>
+                        <label style="display:block; font-size:10px; letter-spacing:0.1em; color:#8592A0; font-weight:600; margin-bottom:6px; text-transform:uppercase; font-family:'Martian Mono',monospace;">INSTRUMENT ID</label>
                         <input type="text" name="instrument_id" placeholder="e.g. SCALPEL-42A"
                                value="{{ old('instrument_id') }}"
-                               style="width:100%; padding:10px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">
+                               style="width:100%; padding:10px 14px; font-family:'Martian Mono',monospace; font-size:11px;">
                     </div>
                     <div>
-                        <label style="display:block; font-size:10px; letter-spacing:0.1em; color:#8A9BAE; font-weight:600; margin-bottom:6px; text-transform:uppercase; font-family:'JetBrains Mono',monospace;">OPERATOR ID</label>
+                        <label style="display:block; font-size:10px; letter-spacing:0.1em; color:#8592A0; font-weight:600; margin-bottom:6px; text-transform:uppercase; font-family:'Martian Mono',monospace;">OPERATOR ID</label>
                         <input type="text" name="operator_id" placeholder="e.g. OPS-007"
                                value="{{ old('operator_id') }}"
-                               style="width:100%; padding:10px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">
+                               style="width:100%; padding:10px 14px; font-family:'Martian Mono',monospace; font-size:11px;">
                     </div>
                 </div>
                 <div style="margin-top:12px;">
-                    <label style="display:block; font-size:10px; letter-spacing:0.1em; color:#8A9BAE; font-weight:600; margin-bottom:6px; text-transform:uppercase; font-family:'JetBrains Mono',monospace;">NOTES (optional)</label>
+                    <label style="display:block; font-size:10px; letter-spacing:0.1em; color:#8592A0; font-weight:600; margin-bottom:6px; text-transform:uppercase; font-family:'Martian Mono',monospace;">NOTES (optional)</label>
                     <textarea name="notes" rows="3" placeholder="Production line, batch number, shift info..."
-                              style="width:100%; padding:10px 14px; resize:vertical; font-family:'JetBrains Mono',monospace; font-size:11px;">{{ old('notes') }}</textarea>
+                              style="width:100%; padding:10px 14px; resize:vertical; font-family:'Martian Mono',monospace; font-size:11px;">{{ old('notes') }}</textarea>
                 </div>
 
                 {{-- Inspector framing --}}
-                <div style="margin-top:20px; padding:12px 16px; background:rgba(201,150,62,0.05); border:1px solid rgba(201,150,62,0.15); border-left:3px solid rgba(201,150,62,0.5); font-size:10px; color:rgba(138,155,174,0.75); line-height:1.6; letter-spacing:0.04em; font-family:'JetBrains Mono',monospace;">
-                    DAMIAN surfaces defect evidence and regulatory context. <strong style="color:rgba(201,150,62,0.85);">You make the final call.</strong>
+                <div style="margin-top:20px; padding:12px 16px; background:rgba(200,214,229,0.05); border:1px solid rgba(200,214,229,0.15); border-left:3px solid rgba(200,214,229,0.5); font-size:10px; color:rgba(133,146,160,0.75); line-height:1.6; letter-spacing:0.04em; font-family:'Martian Mono',monospace;">
+                    DAMIAN surfaces defect evidence and regulatory context. <strong style="color:rgba(200,214,229,0.85);">You make the final call.</strong>
                 </div>
 
                 {{-- Submit --}}
                 <div style="margin-top:14px; display:flex; align-items:center; justify-content:space-between;">
-                    <div style="font-size:10px; color:rgba(138,155,174,0.6); letter-spacing:0.08em; font-family:'JetBrains Mono',monospace;">
+                    <div style="font-size:10px; color:rgba(133,146,160,0.6); letter-spacing:0.08em; font-family:'Martian Mono',monospace;">
                         YOLOv8 → CLAUDE VISION · FDA 21 CFR PART 820
                     </div>
                     <button type="submit" id="submitBtn"
-                        style="background:#C9963E; color:#060F1E; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; letter-spacing:0.1em; padding:10px 28px; border:none; cursor:pointer; text-transform:uppercase; transition:opacity 0.2s;">
+                        style="background:#D5DEE7; color:#07090C; font-family:'Martian Mono',monospace; font-size:11px; font-weight:700; letter-spacing:0.1em; padding:10px 28px; border:none; cursor:pointer; text-transform:uppercase; transition:opacity 0.2s;">
                         RUN INSPECTION →
                     </button>
                 </div>
@@ -184,8 +184,8 @@
         <div id="verdictPanel">
             <div id="verdictBadge"></div>
             <div id="crsRow">
-                <span style="color:#8899AA; font-size:11px; letter-spacing:3px;">COMPOSITE RISK SCORE</span>
-                <span id="crsValue" style="color:#C9963E; font-size:22px; font-weight:700; margin-left:16px;">0</span>
+                <span style="color:#8592A0; font-size:11px; letter-spacing:3px;">COMPOSITE RISK SCORE</span>
+                <span id="crsValue" style="color:#D5DEE7; font-size:22px; font-weight:700; margin-left:16px;">0</span>
             </div>
             <div id="defectRow"></div>
             <a id="reportLink" href="#" style="display:inline-block; margin-top:20px; padding:11px 32px; font-size:11px; font-weight:700; letter-spacing:3px; text-decoration:none; text-transform:uppercase; transition:opacity 0.2s;">
@@ -196,9 +196,9 @@
         {{-- Do not close warning --}}
         <div id="dncWarning">
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                <path d="M6 1L11 10H1L6 1Z" stroke="#E74C3C" stroke-width="1.2" fill="none"/>
-                <line x1="6" y1="4.5" x2="6" y2="7" stroke="#E74C3C" stroke-width="1.2" stroke-linecap="round"/>
-                <circle cx="6" cy="8.5" r="0.6" fill="#E74C3C"/>
+                <path d="M6 1L11 10H1L6 1Z" stroke="#FF4A36" stroke-width="1.2" fill="none"/>
+                <line x1="6" y1="4.5" x2="6" y2="7" stroke="#FF4A36" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="6" cy="8.5" r="0.6" fill="#FF4A36"/>
             </svg>
             DO NOT CLOSE OR REFRESH — ANALYSIS IN PROGRESS
         </div>
@@ -212,8 +212,8 @@
         position: fixed;
         inset: 0;
         z-index: 9999;
-        background: #060F1E;
-        font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+        background: #07090C;
+        font-family: 'Martian Mono', monospace;
         flex-direction: column;
         align-items: center;
         justify-content: center;
@@ -227,9 +227,9 @@
         left: 28px;
         width: 88px;
         height: 88px;
-        border: 1px solid rgba(201,150,62,0.25);
+        border: 1px solid rgba(200,214,229,0.25);
         overflow: hidden;
-        background: #0B1F3A;
+        background: #0C1015;
     }
     #thumbImg {
         width: 100%;
@@ -243,7 +243,7 @@
         left: 0;
         width: 100%;
         height: 3px;
-        background: linear-gradient(90deg, transparent, rgba(74,246,255,0.6), transparent);
+        background: linear-gradient(90deg, transparent, rgba(200,214,229,0.6), transparent);
         animation: scanSweep 2s ease-in-out infinite;
     }
     @keyframes scanSweep {
@@ -263,16 +263,16 @@
         display: block;
         font-size: 10px;
         letter-spacing: 4px;
-        color: #4A7C9E;
+        color: #A3AFBC;
         margin-bottom: 4px;
     }
     #headerStatus {
         display: inline-block;
         font-size: 10px;
         letter-spacing: 3px;
-        color: #C9963E;
+        color: #D5DEE7;
         padding: 3px 8px;
-        border: 1px solid rgba(201,150,62,0.3);
+        border: 1px solid rgba(200,214,229,0.3);
     }
 
     /* ---------- nodes row ---------- */
@@ -287,7 +287,7 @@
     .pipe-node {
         width: 90px;
         height: 100px;
-        border: 1px solid #1a3050;
+        border: 1px solid #121820;
         background: #080F1E;
         display: flex;
         flex-direction: column;
@@ -298,7 +298,7 @@
         transition: border-color 0.3s cubic-bezier(0.4,0,0.2,1),
                     background 0.3s cubic-bezier(0.4,0,0.2,1),
                     box-shadow 0.3s cubic-bezier(0.4,0,0.2,1);
-        color: #2a4060;
+        color: #1A222C;
         cursor: default;
     }
     .node-num {
@@ -307,7 +307,7 @@
         left: 8px;
         font-size: 9px;
         letter-spacing: 1px;
-        color: #2a4060;
+        color: #1A222C;
         transition: color 0.3s;
     }
     .node-icon { transition: color 0.3s; }
@@ -316,7 +316,7 @@
         letter-spacing: 1px;
         text-align: center;
         line-height: 1.4;
-        color: #2a4060;
+        color: #1A222C;
         text-transform: uppercase;
         transition: color 0.3s;
     }
@@ -325,7 +325,7 @@
         position: absolute;
         inset: -1px;
         border: 1px solid transparent;
-        border-top-color: #4AF6FF;
+        border-top-color: #D5DEE7;
         border-radius: 0;
         animation: nodeSpinRing 0.9s linear infinite;
     }
@@ -335,51 +335,51 @@
         bottom: 6px;
         right: 8px;
         font-size: 11px;
-        color: #2ECC71;
+        color: #4CC38A;
     }
 
     /* running state */
     .pipe-node.running {
-        border-color: #4AF6FF;
+        border-color: #D5DEE7;
         background: #071825;
-        box-shadow: 0 0 20px rgba(74,246,255,0.18), inset 0 0 12px rgba(74,246,255,0.06);
+        box-shadow: 0 0 20px rgba(200,214,229,0.18), inset 0 0 12px rgba(200,214,229,0.06);
         animation: nodePulse 1.4s ease-in-out infinite;
-        color: #4AF6FF;
+        color: #D5DEE7;
     }
-    .pipe-node.running .node-num   { color: rgba(74,246,255,0.5); }
+    .pipe-node.running .node-num   { color: rgba(200,214,229,0.5); }
     .pipe-node.running .node-label { color: #ffffff; }
     .pipe-node.running .node-spinner { display: block; }
 
     /* complete state */
     .pipe-node.complete {
-        border-color: #2ECC71;
+        border-color: #4CC38A;
         background: #071a0f;
-        box-shadow: 0 0 16px rgba(46,204,113,0.18);
+        box-shadow: 0 0 16px rgba(76,195,138,0.18);
         animation: nodeFlash 0.4s ease-out forwards;
-        color: #2ECC71;
+        color: #4CC38A;
     }
-    .pipe-node.complete .node-num   { color: rgba(46,204,113,0.5); }
-    .pipe-node.complete .node-label { color: #2ECC71; }
+    .pipe-node.complete .node-num   { color: rgba(76,195,138,0.5); }
+    .pipe-node.complete .node-label { color: #4CC38A; }
     .pipe-node.complete .node-spinner { display: none; }
     .pipe-node.complete .node-check { display: block; }
 
     /* fail state */
     .pipe-node.fail {
-        border-color: #E74C3C;
+        border-color: #FF4A36;
         background: #1a0707;
-        box-shadow: 0 0 16px rgba(231,76,60,0.2);
-        color: #E74C3C;
+        box-shadow: 0 0 16px rgba(255,74,54,0.2);
+        color: #FF4A36;
     }
-    .pipe-node.fail .node-label { color: #E74C3C; }
+    .pipe-node.fail .node-label { color: #FF4A36; }
     .pipe-node.fail .node-spinner { display: none; }
 
     @keyframes nodePulse {
-        0%,100% { box-shadow: 0 0 20px rgba(74,246,255,0.18), inset 0 0 12px rgba(74,246,255,0.06); }
-        50%      { box-shadow: 0 0 32px rgba(74,246,255,0.35), inset 0 0 16px rgba(74,246,255,0.12); }
+        0%,100% { box-shadow: 0 0 20px rgba(200,214,229,0.18), inset 0 0 12px rgba(200,214,229,0.06); }
+        50%      { box-shadow: 0 0 32px rgba(200,214,229,0.35), inset 0 0 16px rgba(200,214,229,0.12); }
     }
     @keyframes nodeFlash {
-        0%   { box-shadow: 0 0 40px rgba(46,204,113,0.7); }
-        100% { box-shadow: 0 0 16px rgba(46,204,113,0.18); }
+        0%   { box-shadow: 0 0 40px rgba(76,195,138,0.7); }
+        100% { box-shadow: 0 0 16px rgba(76,195,138,0.18); }
     }
     @keyframes nodeSpinRing {
         from { transform: rotate(0deg); }
@@ -390,20 +390,20 @@
     .pipe-connector {
         width: 52px;
         height: 2px;
-        background: #1a3050;
+        background: #121820;
         position: relative;
         overflow: hidden;
         flex-shrink: 0;
         transition: background 0.3s;
     }
-    .pipe-connector.active { background: #1a3050; }
+    .pipe-connector.active { background: #121820; }
     .conn-dot {
         position: absolute;
         top: -2px;
         left: -16px;
         width: 16px;
         height: 6px;
-        background: linear-gradient(90deg, transparent, #4AF6FF, transparent);
+        background: linear-gradient(90deg, transparent, #D5DEE7, transparent);
         opacity: 0;
     }
     .pipe-connector.active .conn-dot {
@@ -421,7 +421,7 @@
         margin-bottom: 24px;
         font-size: 10px;
         letter-spacing: 2px;
-        color: #4A7C9E;
+        color: #A3AFBC;
         text-align: center;
         transition: color 0.3s;
     }
@@ -449,13 +449,13 @@
     #defectRow {
         font-size: 10px;
         letter-spacing: 3px;
-        color: #8899AA;
+        color: #8592A0;
         text-transform: uppercase;
     }
     #reportLink {
-        background: #C9963E;
-        color: #060F1E;
-        font-family: 'JetBrains Mono', monospace;
+        background: #D5DEE7;
+        color: #07090C;
+        font-family: 'Martian Mono', monospace;
     }
     #reportLink:hover { opacity: 0.85; }
 
@@ -489,7 +489,7 @@
         gap: 8px;
         font-size: 9px;
         letter-spacing: 2px;
-        color: rgba(231,76,60,0.6);
+        color: rgba(255,74,54,0.6);
         text-transform: uppercase;
     }
     </style>
@@ -600,8 +600,8 @@
         const inst = (data.instrument_class || '').toUpperCase();
         const id   = data.inspection_id;
 
-        const colorMap = { PASS: '#2ECC71', FAIL: '#E74C3C', FLAGGED: '#C9963E' };
-        const color = colorMap[passThrough] || '#C9963E';
+        const colorMap = { PASS: '#4CC38A', FAIL: '#FF4A36', FLAGGED: '#D5DEE7' };
+        const color = colorMap[passThrough] || '#D5DEE7';
 
         const badge = document.getElementById('verdictBadge');
         badge.textContent = passThrough;

@@ -6,17 +6,12 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name', 'COSMAS DAMIAN') }}</title>
 
-    {{-- Google Fonts: JetBrains Mono --}}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
     /* ═══════════════════════════════════════════════════
-       TACTICAL TELEMETRY DESIGN SYSTEM — COSMAS DAMIAN
-       Navy #0B1F3A · Gold #C9963E · Steel #4A7C9E
+       COSMAS / DAMIAN — base styles (tokens live in /css/cosmas-premium.css)
+       Steel on ink · signal red for defects
     ═══════════════════════════════════════════════════ */
 
     *, *::before, *::after {
@@ -25,18 +20,18 @@
     }
 
     :root {
-        --bg:      #060F1E;
-        --navy:    #0B1F3A;
-        --card:    #0D1A2E;
-        --gold:    #C9963E;
-        --gold-dim: rgba(201,150,62,0.18);
-        --steel:   #4A7C9E;
-        --text:    #E8EDF2;
-        --muted:   #8A9BAE;
-        --pass:    #2ECC71;
-        --fail:    #E74C3C;
-        --flag:    #F39C12;
-        --font:    'JetBrains Mono', 'IBM Plex Mono', 'Courier New', monospace;
+        --bg:      #07090C;
+        --navy:    #0C1015;
+        --card:    #0C1015;
+        --gold:    #D5DEE7;
+        --gold-dim: rgba(200,214,229,0.18);
+        --steel:   #A3AFBC;
+        --text:    #D5DEE7;
+        --muted:   #8592A0;
+        --pass:    #4CC38A;
+        --fail:    #FF4A36;
+        --flag:    #F2C14E;
+        --font:    'Martian Mono', 'Courier New', monospace;
     }
 
     html, body {
@@ -48,19 +43,7 @@
         min-height: 100vh;
     }
 
-    /* CRT scanline overlay */
-    body::after {
-        content: '';
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 9998;
-        background-image: repeating-linear-gradient(
-            0deg, transparent, transparent 2px,
-            rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px
-        );
-    }
-
+    
     /* Override Tailwind white/grey backgrounds */
     .bg-white, .bg-gray-100, .bg-gray-50, .bg-gray-200 {
         background: var(--card) !important;
@@ -111,7 +94,7 @@
         color: var(--bg) !important;
     }
     .bg-blue-600:hover {
-        background: #B8852D !important;
+        background: #FFFFFF !important;
     }
 
     /* Table */
@@ -126,7 +109,7 @@
         text-align: left;
     }
     td { padding: 10px 16px !important; border-bottom: 1px solid var(--gold-dim) !important; }
-    tbody tr:hover { background: rgba(201,150,62,0.04) !important; }
+    tbody tr:hover { background: rgba(200,214,229,0.04) !important; }
 
     /* Shadow overrides */
     .shadow, .shadow-sm, .shadow-md {
@@ -167,10 +150,10 @@
     .tac-header::after  { content: ' ]'; opacity: 0.6; }
 
     /* Badge variants */
-    .badge-pass { background: rgba(46,204,113,0.15); color: var(--pass); padding: 2px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
-    .badge-fail { background: rgba(231,76,60,0.15);  color: var(--fail); padding: 2px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
-    .badge-flag { background: rgba(243,156,18,0.15); color: var(--flag); padding: 2px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
-    .badge-grey { background: rgba(138,155,174,0.15); color: var(--muted); padding: 2px 8px; font-size: 11px; font-weight: 700; }
+    .badge-pass { background: rgba(76,195,138,0.15); color: var(--pass); padding: 2px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+    .badge-fail { background: rgba(255,74,54,0.15);  color: var(--fail); padding: 2px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+    .badge-flag { background: rgba(242,193,78,0.15); color: var(--flag); padding: 2px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+    .badge-grey { background: rgba(133,146,160,0.15); color: var(--muted); padding: 2px 8px; font-size: 11px; font-weight: 700; }
 
     /* Upload drop zone */
     .drop-zone {
@@ -183,7 +166,7 @@
     }
     .drop-zone:hover, .drop-zone.dragover {
         border-color: var(--gold);
-        background: rgba(201,150,62,0.05);
+        background: rgba(200,214,229,0.05);
     }
 
     /* Scrollbar */
@@ -194,6 +177,7 @@
     </style>
 
     @stack('styles')
+    <link rel="preload" href="/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/cosmas-premium.css">
 </head>
 

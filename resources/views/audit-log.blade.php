@@ -1,25 +1,25 @@
 <x-app-layout>
     <x-slot name="header">
-        <span style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700;
+        <span style="font-family:'Martian Mono',monospace; font-size:11px; font-weight:700;
               letter-spacing:0.12em; text-transform:uppercase;
               background: linear-gradient(135deg, #f2f2f2 0%, #c8c8c8 30%, #f0f0f0 50%, #909090 100%);
               -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
-            [ AUDIT LOG -- FDA 21 CFR PART 820 ]
+            AUDIT LOG -- FDA 21 CFR PART 820
         </span>
         <div style="display:flex; gap:10px; align-items:center;">
             @if(Route::has('inspections.export-csv'))
             <a href="{{ route('inspections.export-csv') }}"
-               style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; letter-spacing:0.1em;
-                      color:var(--gold); border:1px solid rgba(201,150,62,0.35); padding:6px 14px;
+               style="font-family:'Martian Mono',monospace; font-size:10px; font-weight:700; letter-spacing:0.1em;
+                      color:var(--gold); border:1px solid rgba(200,214,229,0.35); padding:6px 14px;
                       text-decoration:none; text-transform:uppercase; transition:border-color 0.15s, background 0.15s;"
-               onmouseover="this.style.background='rgba(201,150,62,0.06)'"
+               onmouseover="this.style.background='rgba(200,214,229,0.06)'"
                onmouseout="this.style.background='transparent'">
                 EXPORT CSV
             </a>
             @endif
             <a href="{{ route('inspections.upload') }}"
-               style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; letter-spacing:0.1em;
-                      color:#080808; background:var(--gold); padding:6px 14px; text-decoration:none; text-transform:uppercase;">
+               style="font-family:'Martian Mono',monospace; font-size:10px; font-weight:700; letter-spacing:0.1em;
+                      color:#07090C; background:var(--gold); padding:6px 14px; text-decoration:none; text-transform:uppercase;">
                 + INSPECT
             </a>
         </div>
@@ -50,22 +50,22 @@
     {{-- Mode Filter --}}
     <div style="display:flex; align-items:center; gap:8px; padding:12px 20px; margin-bottom:1px;
                 background:var(--card); border:1px solid rgba(255,255,255,0.06);">
-        <span style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700;
+        <span style="font-family:'Martian Mono',monospace; font-size:9px; font-weight:700;
                      letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-right:6px;">SCOPE:</span>
         @foreach(['both'=>'ALL','single'=>'SINGLE','batch'=>'BATCH'] as $mVal=>$mLbl)
         @php $mActive = ($mode === $mVal); @endphp
         <a href="{{ request()->fullUrlWithQuery(['mode'=>$mVal, 'page'=>1]) }}"
-           style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700;
+           style="font-family:'Martian Mono',monospace; font-size:9px; font-weight:700;
                   letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; padding:5px 14px;
-                  {{ $mActive ? 'color:#080808; background:var(--gold); border:1px solid var(--gold);' : 'color:var(--muted); background:transparent; border:1px solid rgba(255,255,255,0.12);' }}"
+                  {{ $mActive ? 'color:#07090C; background:var(--gold); border:1px solid var(--gold);' : 'color:var(--muted); background:transparent; border:1px solid rgba(255,255,255,0.12);' }}"
            @if(!$mActive)
-           onmouseover="this.style.borderColor='rgba(201,150,62,0.4)'; this.style.color='var(--gold)'"
+           onmouseover="this.style.borderColor='rgba(200,214,229,0.4)'; this.style.color='var(--gold)'"
            onmouseout="this.style.borderColor='rgba(255,255,255,0.12)'; this.style.color='var(--muted)'"
            @endif>
             {{ $mLbl }}
         </a>
         @endforeach
-        <span style="font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--muted); margin-left:12px; opacity:0.5;">
+        <span style="font-family:'Martian Mono',monospace; font-size:9px; color:var(--muted); margin-left:12px; opacity:0.5;">
             {{ $inspections->total() }} record{{ $inspections->total() !== 1 ? 's' : '' }}
         </span>
     </div>
@@ -92,7 +92,7 @@
                     $rl = strtoupper($insp->risk_level ?? '');
                     $riskColor = match($rl) {
                         'CRITICAL' => 'var(--fail)',
-                        'HIGH'     => '#E67E22',
+                        'HIGH'     => '#FF7A45',
                         'MEDIUM'   => 'var(--flag)',
                         'LOW'      => 'var(--pass)',
                         default    => 'var(--muted)',
@@ -124,11 +124,11 @@
                     </td>
                     <td style="white-space:nowrap;">
                         <button onclick="openTrace({{ $insp->id }})"
-                                style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700;
+                                style="font-family:'Martian Mono',monospace; font-size:9px; font-weight:700;
                                        letter-spacing:0.1em; text-transform:uppercase; background:transparent;
                                        border:1px solid rgba(255,255,255,0.1); color:var(--muted);
                                        padding:3px 8px; cursor:pointer; margin-right:6px; transition:border-color 0.15s, color 0.15s;"
-                                onmouseover="this.style.borderColor='rgba(201,150,62,0.5)'; this.style.color='var(--gold)'"
+                                onmouseover="this.style.borderColor='rgba(200,214,229,0.5)'; this.style.color='var(--gold)'"
                                 onmouseout="this.style.borderColor='rgba(255,255,255,0.1)'; this.style.color='var(--muted)'">
                             TRACE
                         </button>
@@ -165,21 +165,21 @@
         <div id="trace-modal" onclick="event.stopPropagation()"
              style="max-width:720px; margin:0 auto; background:var(--navy);
                     border:1px solid rgba(255,255,255,0.1); border-top:2px solid var(--gold);
-                    font-family:'JetBrains Mono',monospace;">
+                    font-family:'Martian Mono',monospace;">
 
             {{-- Modal header --}}
             <div style="padding:16px 24px; border-bottom:1px solid rgba(255,255,255,0.08);
                         display:flex; align-items:center; justify-content:space-between;">
                 <div>
                     <div style="font-size:9px; letter-spacing:0.18em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">
-                        [ PIPELINE TRACE ]
+                        PIPELINE TRACE
                     </div>
                     <div id="trace-title" style="font-size:13px; font-weight:700; color:#e8e8e8; letter-spacing:0.06em;">
                         Loading...
                     </div>
                 </div>
                 <button onclick="closeTraceBtn()"
-                        style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700;
+                        style="font-family:'Martian Mono',monospace; font-size:11px; font-weight:700;
                                letter-spacing:0.1em; background:transparent;
                                border:1px solid rgba(255,255,255,0.15); color:var(--muted);
                                padding:6px 12px; cursor:pointer;"
@@ -247,7 +247,7 @@
 
     function renderTrace(data) {
         // Title
-        const vColor = data.verdict === 'PASS' ? '#27ae60' : data.verdict === 'FAIL' ? '#e74c3c' : '#f39c12';
+        const vColor = data.verdict === 'PASS' ? '#27ae60' : data.verdict === 'FAIL' ? '#FF4A36' : '#F2C14E';
         document.getElementById('trace-title').innerHTML =
             'Inspection #' + data.id +
             ' <span style="color:' + vColor + '; font-size:11px; margin-left:10px;">' + (data.verdict||'') + '</span>' +
@@ -257,7 +257,7 @@
         const meta = document.getElementById('trace-meta');
         meta.innerHTML =
             metaChip('Confidence', (data.confidence||0) + '%', 'var(--steel)') +
-            metaChip('Risk Level', data.risk_level || 'N/A', data.risk_level === 'CRITICAL' ? 'var(--fail)' : data.risk_level === 'HIGH' ? '#e67e22' : data.risk_level === 'LOW' ? 'var(--pass)' : 'var(--flag)') +
+            metaChip('Risk Level', data.risk_level || 'N/A', data.risk_level === 'CRITICAL' ? 'var(--fail)' : data.risk_level === 'HIGH' ? '#FF7A45' : data.risk_level === 'LOW' ? 'var(--pass)' : 'var(--flag)') +
             (data.crs !== null ? metaChip('CRS', Number(data.crs).toFixed(1), 'var(--text)') : '') +
             metaChip('Steps', (data.agent_steps||[]).length, 'var(--gold)') +
             metaChip('Timestamp', (data.created_at||'').replace('T',' ').replace('+00:00',''), 'var(--muted)');
@@ -338,7 +338,7 @@
         const fail   = 'color:var(--fail);';
         const flag   = 'color:var(--flag);';
         const steel  = 'color:var(--steel);';
-        const base   = 'font-size:11px; font-family:"JetBrains Mono",monospace;';
+        const base   = 'font-size:11px; font-family:'Martian Mono',monospace;';
 
         if (tool === 'check_image_quality') {
             const qcolor = r.quality_status === 'OK' ? pass : flag;

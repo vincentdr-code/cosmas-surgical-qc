@@ -6,26 +6,22 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>COSMAS·DAMIAN // ACCESS CONTROL</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
     *, *::before, *::after { box-sizing: border-box; border-radius: 0 !important; margin: 0; padding: 0; }
 
     :root {
-        --bg:       #060F1E;
-        --navy:     #0B1F3A;
-        --card:     #0D1A2E;
-        --gold:     #C9963E;
-        --gold-dim: rgba(201,150,62,0.18);
-        --steel:    #4A7C9E;
-        --text:     #E8EDF2;
-        --muted:    #8A9BAE;
-        --fail:     #E74C3C;
-        --font:     'JetBrains Mono', 'IBM Plex Mono', 'Courier New', monospace;
+        --bg:       #07090C;
+        --navy:     #0C1015;
+        --card:     #0C1015;
+        --gold:     #D5DEE7;
+        --gold-dim: rgba(200,214,229,0.18);
+        --steel:    #A3AFBC;
+        --text:     #D5DEE7;
+        --muted:    #8592A0;
+        --fail:     #FF4A36;
+        --font:     'Martian Mono', 'Courier New', monospace;
     }
 
     html, body {
@@ -59,8 +55,8 @@
         pointer-events: none;
         z-index: 0;
         background-image:
-            linear-gradient(rgba(201,150,62,0.03) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(201,150,62,0.03) 1px, transparent 1px);
+            linear-gradient(rgba(200,214,229,0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(200,214,229,0.03) 1px, transparent 1px);
         background-size: 40px 40px;
     }
 
@@ -146,8 +142,8 @@
 
     /* Error block */
     .error-block {
-        background: rgba(231,76,60,0.08);
-        border: 1px solid rgba(231,76,60,0.3);
+        background: rgba(255,74,54,0.08);
+        border: 1px solid rgba(255,74,54,0.3);
         border-left: 3px solid var(--fail);
         padding: 10px 14px;
         margin-bottom: 20px;
@@ -158,13 +154,13 @@
 
     /* Session status */
     .status-block {
-        background: rgba(46,204,113,0.08);
-        border: 1px solid rgba(46,204,113,0.25);
-        border-left: 3px solid #2ECC71;
+        background: rgba(76,195,138,0.08);
+        border: 1px solid rgba(76,195,138,0.25);
+        border-left: 3px solid #4CC38A;
         padding: 10px 14px;
         margin-bottom: 20px;
         font-size: 11px;
-        color: #2ECC71;
+        color: #4CC38A;
     }
 
     /* Form fields */
@@ -253,7 +249,7 @@
         justify-content: center;
         gap: 8px;
     }
-    .btn-submit:hover { background: #B8852D; }
+    .btn-submit:hover { background: #FFFFFF; }
     .btn-submit:active { background: #A8751D; }
 
     /* Footer classification bar */
@@ -275,7 +271,7 @@
     .status-dot {
         width: 6px;
         height: 6px;
-        background: #2ECC71;
+        background: #4CC38A;
         display: inline-block;
         margin-right: 6px;
         animation: blink 2s step-end infinite;
@@ -296,23 +292,24 @@
         text-align: center;
     }
     </style>
+    <link rel="stylesheet" href="/css/cosmas-premium.css">
 </head>
 <body>
 <div class="login-wrap">
 
     {{-- Wordmark --}}
     <div class="wordmark">
-        <div class="wordmark-icon"><span>CS</span></div>
-        <div class="wordmark-text">COSMAS·<em>DAMIAN</em></div>
+        <span style="width:9px;height:9px;border-radius:50% !important;background:#FF4A36;display:inline-block"></span>
+        <div class="wordmark-text">COSMAS <em style="color:#6B7784;font-style:normal">/</em> DAMIAN</div>
     </div>
 
     {{-- Auth Card --}}
     <div class="auth-card">
 
         <div class="card-header">
-            <div class="card-header-label">SECURE ACCESS TERMINAL</div>
-            <h1>AUTHENTICATE</h1>
-            <p>Surgical QC — Quality Control Platform</p>
+            <div class="card-header-label">Surgical instrument QC</div>
+            <h1>Sign in to DAMIAN</h1>
+            <p>AI inspection for surgical instruments. The inspector makes the final call.</p>
         </div>
 
         {{-- Session status --}}
@@ -332,7 +329,7 @@
 
             {{-- Email --}}
             <div class="field">
-                <label for="email">OPERATOR ID (EMAIL)</label>
+                <label for="email">Email</label>
                 <input
                     type="email"
                     id="email"
@@ -351,7 +348,7 @@
 
             {{-- Password --}}
             <div class="field">
-                <label for="password">ACCESS CODE</label>
+                <label for="password">Password</label>
                 <input
                     type="password"
                     id="password"
@@ -370,10 +367,10 @@
             <div class="form-footer-row">
                 <label class="remember-label">
                     <input type="checkbox" name="remember" id="remember-me" {{ old('remember') ? 'checked' : '' }}>
-                    KEEP SESSION ACTIVE
+                    Keep me signed in
                 </label>
                 @if (Route::has('password.request'))
-                    <a href="{{ route('password.request') }}" class="forgot-link">FORGOT CODE?</a>
+                    <a href="{{ route('password.request') }}" class="forgot-link">Forgot password?</a>
                 @endif
             </div>
 
@@ -383,19 +380,19 @@
                     <rect x="3" y="11" width="18" height="11" rx="0"/>
                     <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                 </svg>
-                AUTHENTICATE &amp; ENTER
+                Sign in
             </button>
         </form>
 
         {{-- Footer bar --}}
         <div class="footer-bar">
-            <span><span class="status-dot"></span>SYSTEM ONLINE</span>
-            <span>SIC 3841 // FDA-ALIGNED</span>
-            <span>v2.1</span>
+            <span><span class="status-dot"></span>System online</span>
+            <span>SIC 3841 · 21 CFR Part 11 audit trail</span>
+            
         </div>
     </div>
 
-    <div class="below-card">COSMAS·DAMIAN &copy; {{ date('Y') }} — AUTHORIZED PERSONNEL ONLY</div>
+    <div class="below-card">Cosmas &copy; {{ date('Y') }} · Authorized users only</div>
 
 </div>
 </body>
